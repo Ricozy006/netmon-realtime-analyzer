@@ -1,0 +1,19 @@
+# Règles de base pour NetMon
+signature:
+  sensitive_ports: [22, 23, 2323, 3389, 445]
+  max_dns_qname_len: 70
+  min_dns_entropy: 3.6
+  syn_burst_threshold: 120        # SYN en 30s vers la même cible
+  scan_src_unique_dports_30s: 200 # ports uniques en 30s par src
+  icmp_pps_threshold: 500
+  large_transfer_bytes: 5000000   # 5MB cumulés sur 30s (par flux)
+
+stats:
+  zscore_window: 60
+  zscore_threshold: 4.0
+
+ml:
+  enabled: true
+  warmup_samples: 800
+  retrain_every: 2000
+  contamination: 0.02
